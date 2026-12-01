@@ -1,4 +1,9 @@
 <?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once '../config/db.php';
 
 $pageTitle = "Edit Laporan";
@@ -102,6 +107,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ]);
 
         if ($updateResult) {
+            $_SESSION['flash_message'] = 'Laporan berhasil diperbarui!';
+            $_SESSION['flash_type'] = 'success';
+            
             header("Location: index.php");
             exit;
         } else {
