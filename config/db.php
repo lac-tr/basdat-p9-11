@@ -2,7 +2,7 @@
 $host = 'localhost'; 
 $dbname = "lost_found";
 $user = 'postgres'; 
-$password = 'admin123'; 
+$password = 'YOUR_PASSWORD';
 
 $conn = pg_connect("host=$host dbname=$dbname user=$user password=$password"); 
 
