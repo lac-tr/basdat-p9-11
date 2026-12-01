@@ -1,4 +1,9 @@
 <?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once '../config/db.php';
 
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
@@ -26,6 +31,10 @@ $result = pg_query_params($conn, $query, [$itemID]);
 
 if (!$result) {
     pg_query($conn, "ROLLBACK");
+
+    $_SESSION['flash_message'] = 'Gagal mengambil data laporan terkait.';
+    $_SESSION['flash_type'] = 'danger';
+
     die("Gagal mengambil data laporan.");
 }
 
@@ -42,7 +51,12 @@ if ($report) {
 
     if (!$result) {
         pg_query($conn, "ROLLBACK");
-        die("Gagal menghapus laporan terkait.");
+
+        $_SESSION['flash_message'] = 'Gagal menghapus laporan terkait.';
+        $_SESSION['flash_type'] = 'danger';
+
+        header("Location: index.php");
+        exit;
     }
 }
 
@@ -57,15 +71,29 @@ $result = pg_query_params($conn, $query, [$itemID]);
 if (!$result) {
     pg_query($conn, "ROLLBACK");
 
-    die(
-        "Gagal menghapus barang. Barang mungkin masih memiliki data klaim."
-        . "<br><br><a href='index.php'>Kembali ke daftar barang</a>"
-    );
+    $_SESSION['flash_message'] = 'Barang tidak dapat dihapus karena masih memiliki data klaim.';
+    $_SESSION['flash_type'] = 'danger';
+
+    header("Location: index.php");
+    exit;
 }
 
 // Simpan perubahan
-pg_query($conn, "COMMIT");
+$commit = pg_query($conn, "COMMIT");
 
-header("Location: index.php");
-exit;
+if ($commit) {
+    $_SESSION['flash_message'] = 'Barang dan laporan terkait berhasil dihapus!';
+    $_SESSION['flash_type'] = 'success';
+
+    header("Location: index.php");
+    exit;
+} else {
+    pg_query($conn, "ROLLBACK");
+
+    $_SESSION['flash_message'] = 'Gagal menyimpan perubahan penghapusan.';
+    $_SESSION['flash_type'] = 'danger';
+
+    header("Location: index.php");
+    exit;
+}
 ?>
