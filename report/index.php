@@ -11,7 +11,9 @@ $query = "
         fr.finder_name,
         fr.report_date,
         fr.found_location,
-        l.location_name,
+        l.location_name AS storage_location,
+        l.building AS storage_building,
+        l.floor AS storage_floor,
         fr.staff_id,
         fr.item_id,
         i.item_name
@@ -65,7 +67,8 @@ include '../layout/header.php';
                     <th>Nama Penemu</th>
                     <th>Barang</th>
                     <th>Tanggal</th>
-                    <th>Lokasi</th>
+                    <th>Lokasi Ditemukan</th>
+                    <th>Lokasi Penyimpanan</th>
                     <th>Petugas</th>
                     <th>Aksi</th>
                 </tr>
@@ -94,11 +97,20 @@ include '../layout/header.php';
                                 <?= htmlspecialchars($row['report_date']) ?>
                             </td>
 
+                            <!-- Lokasi Ditemukan -->
                             <td>
                                 <?= htmlspecialchars($row['found_location']) ?>
+                            </td>
+
+                            <!-- Lokasi Penyimpanan -->
+                            <td>
+                                <?= htmlspecialchars($row['storage_location'] ?? '-') ?>
                                 <br>
                                 <small class="text-secondary">
-                                    <?= htmlspecialchars($row['location_name'] ?? '-') ?>
+                                    <?= htmlspecialchars($row['storage_building'] ?? '-') ?>
+                                    <?php if ($row['storage_floor'] !== null): ?>
+                                        - Lantai <?= htmlspecialchars($row['storage_floor']) ?>
+                                    <?php endif; ?>
                                 </small>
                             </td>
 
@@ -128,7 +140,7 @@ include '../layout/header.php';
                 <?php else: ?>
 
                     <tr>
-                        <td colspan="6" class="text-center text-secondary py-4">
+                        <td colspan="8" class="text-center text-secondary py-4">
                             Belum ada laporan penemuan.
                         </td>
                     </tr>

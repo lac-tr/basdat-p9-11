@@ -155,6 +155,10 @@ $pageTitle = $pageTitle ?? "Dashboard";
         <a href="/lost_and_found/report/index.php" class="nav-link <?= ($activePage == 'report') ? 'active' : '' ?>">
             <i class="bi bi-clipboard-check"></i> Laporan Penemuan
         </a>
+        
+        <a href="/lost_and_found/claim/index.php" class="nav-link <?= ($activePage == 'claim') ? 'active' : '' ?>">
+            <i class="bi bi-clipboard2-check"></i> Claims
+        </a>
     </nav>
 
     <div class="mt-auto px-3 text-secondary" style="font-size: 12px;">

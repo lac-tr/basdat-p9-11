@@ -3,7 +3,7 @@ require_once '../config/db.php';
 
 $pageTitle = "Barang Temuan";
 
-// Ambil data item + category
+// Ambil data item + category + lokasi penemuan
 $query = "
     SELECT
         i.item_id,
@@ -11,10 +11,13 @@ $query = "
         i.found_date,
         i.description,
         i.status,
-        c.category_name
+        c.category_name,
+        fr.found_location
     FROM item i
     LEFT JOIN category c
         ON i.category_id = c.category_id
+    LEFT JOIN found_report fr
+        ON i.item_id = fr.item_id
     ORDER BY i.found_date DESC
 ";
 
@@ -37,10 +40,6 @@ include '../layout/header.php';
             Kelola seluruh data barang yang ditemukan di lingkungan IPB.
         </p>
     </div>
-
-    <a href="create.php" class="btn btn-primary">
-        <i class="bi bi-plus-lg"></i> Tambah Barang
-    </a>
 </div>
 
 <!-- Item Table -->
@@ -62,6 +61,7 @@ include '../layout/header.php';
                     <th>Nama Barang</th>
                     <th>Kategori</th>
                     <th>Tanggal Ditemukan</th>
+                    <th>Lokasi Ditemukan</th>
                     <th>Status</th>
                     <th>Deskripsi</th>
                     <th>Aksi</th>
@@ -102,6 +102,10 @@ include '../layout/header.php';
                             </td>
 
                             <td>
+                                <?= htmlspecialchars($row['found_location'] ?? '-') ?>
+                            </td>
+                            
+                            <td>
                                 <span class="badge bg-<?= $statusClass ?>-subtle text-<?= $statusClass ?>">
                                     <?= htmlspecialchars($row['status']) ?>
                                 </span>
@@ -131,7 +135,7 @@ include '../layout/header.php';
                 <?php else: ?>
 
                     <tr>
-                        <td colspan="7" class="text-center text-secondary py-4">
+                        <td colspan="8" class="text-center text-secondary py-4">
                             Belum ada data barang.
                         </td>
                     </tr>

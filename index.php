@@ -118,9 +118,8 @@ include 'layout/header.php';
             </small>
         </div>
 
-        <a href="item/index.php"
-           class="btn btn-primary btn-sm">
-            Lihat Semua <i class="bi bi-arrow-right"></i>
+        <a href="report/create.php" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Tambah Laporan
         </a>
     </div>
 
@@ -188,6 +187,12 @@ include 'layout/header.php';
             </tbody>
 
         </table>
+        
+    </div>        
+        <div class="text-end mt-3">
+        <a href="item/index.php" class="text-decoration-none text-primary fw-semibold">
+            Lihat Semua Barang <i class="bi bi-arrow-right"></i>
+        </a>
     </div>
 
 </div>
