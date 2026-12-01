@@ -30,7 +30,7 @@ $totalCategories = getCount($conn,
     "SELECT COUNT(*) FROM category"
 );
 
-// Mengambil lima barang terbaru
+// Ambil lima barang terbaru
 $recentItems = pg_query($conn, "
     SELECT
         i.item_id,

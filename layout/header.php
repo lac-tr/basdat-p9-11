@@ -22,17 +22,6 @@ $pageTitle = $pageTitle ?? "Dashboard";
             color: #26334d;
         }
 
-        /* .sidebar {
-            width: 250px;
-            min-height: 100vh;
-            background: #ffffff;
-            border-right: 1px solid #e9edf4;
-            position: fixed;
-            top: 0;
-            left: 0;
-            padding: 25px 18px;
-        } */
-
         .sidebar {
             width: 250px;
             height: 100vh;

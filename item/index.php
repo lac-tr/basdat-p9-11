@@ -3,7 +3,7 @@ require_once '../config/db.php';
 
 $pageTitle = "Barang Temuan";
 
-// Mengambil seluruh data barang beserta kategorinya
+// Ambil data item + category
 $query = "
     SELECT
         i.item_id,

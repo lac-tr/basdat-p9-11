@@ -6,21 +6,21 @@ $activePage = "report";
 
 $error = "";
 
-// Mengambil daftar lokasi
+// Ambil daftar lokasi
 $locations = pg_query($conn, "
     SELECT location_id, location_name, building
     FROM location
     ORDER BY location_name
 ");
 
-// Mengambil daftar staff
+// Ambil daftar staff
 $staffs = pg_query($conn, "
     SELECT staff_id, user_id
     FROM staff
     ORDER BY staff_id
 ");
 
-// Mengambil barang yang belum memiliki laporan
+// Ambil barang yang belum memiliki laporan
 $items = pg_query($conn, "
     SELECT i.item_id, i.item_name
     FROM item i
@@ -36,7 +36,7 @@ if (!$locations || !$staffs || !$items) {
     die("Gagal mengambil data referensi: " . pg_last_error($conn));
 }
 
-// Proses penyimpanan laporan
+// Add laporan baru
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $reportID = trim($_POST['report_id']);

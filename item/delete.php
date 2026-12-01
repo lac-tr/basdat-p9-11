@@ -1,7 +1,6 @@
 <?php
 require_once '../config/db.php';
 
-// Memastikan permintaan menggunakan POST
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: index.php");
     exit;

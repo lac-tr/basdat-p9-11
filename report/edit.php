@@ -6,14 +6,14 @@ $activePage = "report";
 
 $error = "";
 
-// Mengambil ID laporan
+// Ambil ID laporan
 $reportID = $_GET['id'] ?? $_POST['report_id'] ?? '';
 
 if (empty($reportID)) {
     die("ID laporan tidak ditemukan!");
 }
 
-// Mengambil data laporan
+// Ambil data laporan
 $query = "
     SELECT *
     FROM found_report
@@ -28,22 +28,21 @@ if (!$result || pg_num_rows($result) == 0) {
 
 $report = pg_fetch_assoc($result);
 
-// Mengambil data lokasi
+// Ambil data lokasi
 $locations = pg_query($conn, "
     SELECT location_id, location_name, building
     FROM location
     ORDER BY location_name
 ");
 
-// Mengambil data staff
+// Ambil data staff
 $staffs = pg_query($conn, "
     SELECT staff_id, user_id
     FROM staff
     ORDER BY staff_id
 ");
 
-// Mengambil barang yang belum memiliki laporan,
-// termasuk barang yang sedang diedit
+// Ambil barang yang belum punya laporan, (include yang lagi diedit)
 $items = pg_query_params($conn, "
     SELECT i.item_id, i.item_name
     FROM item i

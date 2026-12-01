@@ -4,7 +4,7 @@ require_once '../config/db.php';
 $pageTitle = "Laporan Penemuan";
 $activePage = "report";
 
-// Mengambil data laporan beserta informasi terkait
+// Ambil data laporan + other informasi
 $query = "
     SELECT
         fr.report_id,

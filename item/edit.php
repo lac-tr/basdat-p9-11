@@ -6,14 +6,14 @@ $activePage = "item";
 
 $error = "";
 
-// Mengambil ID barang dari URL
+// Ambil ID item
 $itemID = $_GET['id'] ?? $_POST['item_id'] ?? '';
 
 if (empty($itemID)) {
     die("ID barang tidak ditemukan!");
 }
 
-// Mengambil data barang berdasarkan ID
+// Ambil data item berdasarkan ID
 $query = "
     SELECT *
     FROM item
@@ -28,14 +28,14 @@ if (!$result || pg_num_rows($result) == 0) {
 
 $item = pg_fetch_assoc($result);
 
-// Mengambil daftar kategori
+// Ambil daftar category
 $categories = pg_query($conn, "
     SELECT category_id, category_name
     FROM category
     ORDER BY category_name
 ");
 
-// Proses update data
+// Update data item
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $itemName = trim($_POST['item_name']);

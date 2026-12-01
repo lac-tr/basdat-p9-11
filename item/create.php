@@ -6,14 +6,14 @@ $activePage = "item";
 
 $error = "";
 
-// Mengambil daftar kategori
+// Ambil daftar kategori
 $categories = pg_query($conn, "
     SELECT category_id, category_name
     FROM category
     ORDER BY category_name
 ");
 
-// Proses penyimpanan data
+// Add barang baru
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $itemID = trim($_POST['item_id']);

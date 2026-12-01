@@ -1,7 +1,6 @@
 <?php
 require_once '../config/db.php';
 
-// Memastikan request menggunakan POST
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: index.php");
     exit;
@@ -13,7 +12,7 @@ if (empty($reportID)) {
     die("ID laporan tidak ditemukan!");
 }
 
-// Menghapus laporan berdasarkan ID
+// Menghapus laporan based on ID
 $query = "
     DELETE FROM found_report
     WHERE report_id = $1
