@@ -1,4 +1,9 @@
 <?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once '../config/db.php';
 
 $pageTitle = "Tambah Laporan";
@@ -140,6 +145,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $commit = pg_query($conn, "COMMIT");
 
                     if ($commit) {
+                        $_SESSION['flash_message'] = 'Barang dan laporan penemuan berhasil ditambahkan!';
+                        $_SESSION['flash_type'] = 'success';
+                        
                         header("Location: index.php");
                         exit;
                     } else {

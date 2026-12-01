@@ -1,6 +1,16 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $pageTitle = $pageTitle ?? "Dashboard";
+
+$flashMessage = $_SESSION['flash_message'] ?? null;
+$flashType = $_SESSION['flash_type'] ?? 'success';
+
+unset($_SESSION['flash_message'], $_SESSION['flash_type']);
 ?>
+
 
 <!DOCTYPE html>
 <html lang="id">
@@ -14,6 +24,7 @@ $pageTitle = $pageTitle ?? "Dashboard";
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
           rel="stylesheet">
+          
 
     <style>
         body {
@@ -155,7 +166,7 @@ $pageTitle = $pageTitle ?? "Dashboard";
         <a href="/lost_and_found/report/index.php" class="nav-link <?= ($activePage == 'report') ? 'active' : '' ?>">
             <i class="bi bi-clipboard-check"></i> Laporan Penemuan
         </a>
-        
+
         <a href="/lost_and_found/claim/index.php" class="nav-link <?= ($activePage == 'claim') ? 'active' : '' ?>">
             <i class="bi bi-clipboard2-check"></i> Claims
         </a>
@@ -167,6 +178,17 @@ $pageTitle = $pageTitle ?? "Dashboard";
 </div>
 
 <div class="main-content">
+
+    <?php if ($flashMessage): ?>
+        <div class="alert alert-<?= htmlspecialchars($flashType) ?> alert-dismissible fade show"
+             role="alert">
+            <?= htmlspecialchars($flashMessage) ?>
+
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+    <?php endif; ?>
 
     <div class="topbar d-flex justify-content-between align-items-center">
         <div>
