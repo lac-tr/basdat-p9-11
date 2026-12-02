@@ -3,6 +3,20 @@ require_once '../config/db.php';
 
 $pageTitle = "Barang Temuan";
 
+// Ambil daftar kategori untuk filter
+$categories = pg_query($conn, "
+    SELECT category_id, category_name
+    FROM category
+    ORDER BY category_name
+");
+
+if (!$categories) {
+    die("Gagal mengambil kategori: " . pg_last_error($conn));
+}
+
+// Ambil kategori yang dipilih
+$selectedCategory = $_GET['category_id'] ?? '';
+
 // Ambil data item + category + lokasi penemuan
 $query = "
     SELECT
@@ -18,10 +32,19 @@ $query = "
         ON i.category_id = c.category_id
     LEFT JOIN found_report fr
         ON i.item_id = fr.item_id
-    ORDER BY i.found_date DESC
 ";
 
-$result = pg_query($conn, $query);
+if (!empty($selectedCategory)) {
+    $query .= " WHERE i.category_id = $1";
+}
+
+$query .= " ORDER BY i.found_date DESC";
+
+if (!empty($selectedCategory)) {
+    $result = pg_query_params($conn, $query, [$selectedCategory]);
+} else {
+    $result = pg_query($conn, $query);
+}
 
 if (!$result) {
     die("Gagal mengambil data: " . pg_last_error($conn));
@@ -45,12 +68,36 @@ include '../layout/header.php';
 <!-- Item Table -->
 <div class="content-card">
 
-    <div class="mb-3">
-        <h5 class="fw-bold mb-1">Daftar Barang</h5>
-        <small class="text-secondary">
-            Total <?= pg_num_rows($result) ?> barang terdaftar.
-        </small>
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+        <div>
+            <h5 class="fw-bold mb-1">Daftar Barang</h5>
+            <small class="text-secondary">
+                Total <?= pg_num_rows($result) ?> barang terdaftar.
+            </small>
+        </div>
+
+        <form method="GET" class="d-flex align-items-center gap-2">
+            <select name="category_id"
+                    class="form-select"
+                    onchange="this.form.submit()">
+
+                <option value="">Semua Kategori</option>
+
+                <?php while ($category = pg_fetch_assoc($categories)): ?>
+                    <option
+                        value="<?= htmlspecialchars($category['category_id']) ?>"
+                        <?= ($selectedCategory == $category['category_id']) ? 'selected' : '' ?>>
+
+                        <?= htmlspecialchars($category['category_name']) ?>
+
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </form>
+        
     </div>
+
 
     <div class="table-responsive">
         <table class="table table-hover align-middle">
@@ -136,7 +183,9 @@ include '../layout/header.php';
 
                     <tr>
                         <td colspan="8" class="text-center text-secondary py-4">
-                            Belum ada data barang.
+                            <?= !empty($selectedCategory)
+                                ? 'Tidak ada barang dalam kategori ini.'
+                                : 'Belum ada data barang.' ?>
                         </td>
                     </tr>
 
