@@ -22,12 +22,12 @@ $totalFound = getCount($conn,
     "SELECT COUNT(*) FROM item WHERE status = 'Found'"
 );
 
-$totalReports = getCount($conn,
-    "SELECT COUNT(*) FROM found_report"
+$totalClaimed = getCount($conn,
+    "SELECT COUNT(*) FROM item WHERE status = 'Claimed'"
 );
 
-$totalCategories = getCount($conn,
-    "SELECT COUNT(*) FROM category"
+$totalReports = getCount($conn,
+    "SELECT COUNT(*) FROM found_report"
 );
 
 // Ambil lima barang terbaru
@@ -77,16 +77,6 @@ include 'layout/header.php';
 
     <div class="col-md-6 col-xl-3">
         <div class="stat-card">
-            <div class="stat-icon bg-success-subtle text-success mb-3">
-                <i class="bi bi-check-circle"></i>
-            </div>
-            <p class="text-secondary mb-1">Barang Found</p>
-            <h3 class="fw-bold"><?= $totalFound ?></h3>
-        </div>
-    </div>
-
-    <div class="col-md-6 col-xl-3">
-        <div class="stat-card">
             <div class="stat-icon bg-warning-subtle text-warning mb-3">
                 <i class="bi bi-clipboard-data"></i>
             </div>
@@ -97,11 +87,21 @@ include 'layout/header.php';
 
     <div class="col-md-6 col-xl-3">
         <div class="stat-card">
-            <div class="stat-icon bg-info-subtle text-info mb-3">
-                <i class="bi bi-tags"></i>
+            <div class="stat-icon bg-success-subtle text-success mb-3">
+                <i class="bi bi-check-circle"></i>
             </div>
-            <p class="text-secondary mb-1">Total Kategori</p>
-            <h3 class="fw-bold"><?= $totalCategories ?></h3>
+            <p class="text-secondary mb-1">Total Barang Ditemukan</p>
+            <h3 class="fw-bold"><?= $totalFound ?></h3>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-info-subtle text-info mb-3">
+                <i class="bi bi-box2-heart"></i>
+            </div>
+            <p class="text-secondary mb-1">Total Barang Diklaim</p>
+            <h3 class="fw-bold"><?= $totalClaimed ?></h3>
         </div>
     </div>
 
