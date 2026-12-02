@@ -14,7 +14,7 @@ $query = "
         l.location_name AS storage_location,
         l.building AS storage_building,
         l.floor AS storage_floor,
-        fr.staff_id,
+        u.name AS staff_name,
         fr.item_id,
         i.item_name
     FROM found_report fr
@@ -22,6 +22,10 @@ $query = "
         ON fr.location_id = l.location_id
     LEFT JOIN item i
         ON fr.item_id = i.item_id
+    LEFT JOIN staff s
+        ON fr.staff_id = s.staff_id
+    LEFT JOIN app_user u
+        ON s.user_id = u.user_id
     ORDER BY fr.report_date DESC
 ";
 
@@ -115,7 +119,7 @@ include '../layout/header.php';
                             </td>
 
                             <td>
-                                <?= htmlspecialchars($row['staff_id']) ?>
+                                <?= htmlspecialchars($row['staff_name'] ?? '-') ?>
                             </td>
 
                             <td>
